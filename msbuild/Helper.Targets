@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Target Name="D3DX12CompatValidate"
+          BeforeTargets="PrepareForBuild">
+
+    <!-- Validate Mode -->
+    <Error
+      Condition="'$(D3DX12_COMPAT_MODE)' != 'AUTO'
+              and '$(D3DX12_COMPAT_MODE)' != 'OFFICIAL'
+              and '$(D3DX12_COMPAT_MODE)' != 'CUSTOM'"
+      Text="Invalid D3DX12_COMPAT_MODE: $(D3DX12_COMPAT_MODE). Valid values: AUTO, OFFICIAL, CUSTOM." />
+
+    <!-- Validate Selected Header -->
+    <Error
+      Condition="!Exists('$(D3DX12_COMPAT_SELECTED_INCLUDE)\d3dx12.h')"
+      Text="D3DX12 helper header not found. Mode: $(D3DX12_COMPAT_MODE), Path: $(D3DX12_COMPAT_SELECTED_INCLUDE)" />
+
+    <!-- Display Selection -->
+    <Message
+      Importance="High"
+      Text="D3DX12 Helper Mode: $(D3DX12_COMPAT_MODE)" />
+
+    <Message
+      Importance="High"
+      Text="D3DX12 Helper Include: $(D3DX12_COMPAT_SELECTED_INCLUDE)" />
+
+  </Target>
+
+</Project>
