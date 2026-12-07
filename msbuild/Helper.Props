@@ -12,18 +12,11 @@
       Condition="'$(D3DX12_COMPAT_MODE)' == ''">AUTO</D3DX12_COMPAT_MODE>
 
     <!-- Helper Root -->
-    <D3DX12_COMPAT_ROOT>
-      $(MSBuildThisFileDirectory)..\
-    </D3DX12_COMPAT_ROOT>
+    <D3DX12_COMPAT_ROOT>$(MSBuildThisFileDirectory)..\</D3DX12_COMPAT_ROOT>
 
     <!-- Include Directories -->
-    <D3DX12_CUSTOM_INCLUDE>
-      $(D3DX12_COMPAT_ROOT)include\Custom
-    </D3DX12_CUSTOM_INCLUDE>
-
-    <D3DX12_OFFICIAL_INCLUDE>
-      $(D3DX12_COMPAT_ROOT)include\Official
-    </D3DX12_OFFICIAL_INCLUDE>
+    <D3DX12_CUSTOM_INCLUDE>$(D3DX12_COMPAT_ROOT)Include\Custom</D3DX12_CUSTOM_INCLUDE>
+    <D3DX12_OFFICIAL_INCLUDE>$(D3DX12_COMPAT_ROOT)Include\Official</D3DX12_OFFICIAL_INCLUDE>
 
   </PropertyGroup>
 
@@ -34,27 +27,14 @@
   <PropertyGroup>
 
     <!-- AUTO -->
-    <D3DX12_COMPAT_SELECTED_INCLUDE
-      Condition="'$(D3DX12_COMPAT_MODE)' == 'AUTO' and Exists('$(D3DX12_OFFICIAL_INCLUDE)\d3dx12.h')">
-      $(D3DX12_OFFICIAL_INCLUDE)
-    </D3DX12_COMPAT_SELECTED_INCLUDE>
-
-    <D3DX12_COMPAT_SELECTED_INCLUDE
-      Condition="'$(D3DX12_COMPAT_MODE)' == 'AUTO' and !Exists('$(D3DX12_OFFICIAL_INCLUDE)\d3dx12.h')">
-      $(D3DX12_CUSTOM_INCLUDE)
-    </D3DX12_COMPAT_SELECTED_INCLUDE>
+    <D3DX12_COMPAT_SELECTED_INCLUDE Condition="'$(D3DX12_COMPAT_MODE)' == 'AUTO' and Exists('$(D3DX12_OFFICIAL_INCLUDE)\d3dx12.h')">$(D3DX12_OFFICIAL_INCLUDE)</D3DX12_COMPAT_SELECTED_INCLUDE>
+    <D3DX12_COMPAT_SELECTED_INCLUDE Condition="'$(D3DX12_COMPAT_MODE)' == 'AUTO' and !Exists('$(D3DX12_OFFICIAL_INCLUDE)\d3dx12.h')">$(D3DX12_CUSTOM_INCLUDE)</D3DX12_COMPAT_SELECTED_INCLUDE>
 
     <!-- OFFICIAL -->
-    <D3DX12_COMPAT_SELECTED_INCLUDE
-      Condition="'$(D3DX12_COMPAT_MODE)' == 'OFFICIAL'">
-      $(D3DX12_OFFICIAL_INCLUDE)
-    </D3DX12_COMPAT_SELECTED_INCLUDE>
+    <D3DX12_COMPAT_SELECTED_INCLUDE Condition="'$(D3DX12_COMPAT_MODE)' == 'OFFICIAL'">$(D3DX12_OFFICIAL_INCLUDE)</D3DX12_COMPAT_SELECTED_INCLUDE>
 
     <!-- CUSTOM -->
-    <D3DX12_COMPAT_SELECTED_INCLUDE
-      Condition="'$(D3DX12_COMPAT_MODE)' == 'CUSTOM'">
-      $(D3DX12_CUSTOM_INCLUDE)
-    </D3DX12_COMPAT_SELECTED_INCLUDE>
+    <D3DX12_COMPAT_SELECTED_INCLUDE Condition="'$(D3DX12_COMPAT_MODE)' == 'CUSTOM'">$(D3DX12_CUSTOM_INCLUDE)</D3DX12_COMPAT_SELECTED_INCLUDE>
 
   </PropertyGroup>
 
@@ -64,15 +44,10 @@
 
   <ItemDefinitionGroup>
 
-    <ClCompile>
-      <AdditionalIncludeDirectories>
-        $(D3DX12_COMPAT_SELECTED_INCLUDE);
-        %(AdditionalIncludeDirectories)
-      </AdditionalIncludeDirectories>
-    </ClCompile>
+    <ClCompile><AdditionalIncludeDirectories>$(D3DX12_COMPAT_SELECTED_INCLUDE);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
 
   </ItemDefinitionGroup>
 
-  <Import Project="$(MSBuildThisFileDirectory)D3DX12.Targets" />
+  <Import Project="$(MSBuildThisFileDirectory)Helper.Targets" />
 
 </Project>
